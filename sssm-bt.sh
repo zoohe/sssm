@@ -333,7 +333,8 @@ load_config(){
     if [ ! -f "${dir}/private.key" ]; then
         cert_private_key="${dir}/private.key 文件不存在"
     elif [ "$(cat ${dir}/private.key | head -n 1)" = "-----BEGIN RSA PRIVATE KEY-----" ] &&
-    [ "$(cat ${dir}/private.key | tail -n 1)" = "-----END RSA PRIVATE KEY-----" ]; then
+    [ "$(cat ${dir}/private.key | tail -n 1)" = "-----END RSA PRIVATE KEY-----" ] || [ "$(cat ${dir}/private.key | head -n 1)" = "-----BEGIN PRIVATE KEY-----" ] &&
+    [ "$(cat ${dir}/private.key | tail -n 1)" = "-----END PRIVATE KEY-----" ]; then
         cert_private_key="ok"
     else
         cert_private_key="错误"
